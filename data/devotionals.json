@@ -1,0 +1,63 @@
+{
+  "bookSpotlight": {
+    "badge": "Coming Soon",
+    "title": "Coming soon: the Choices devotional book",
+    "author": "Written by Christy Chesnut, Associate Director",
+    "summary": "A teen devotional, journal, and Bible study book designed for individual quiet time and youth group discussion. This spot is reserved for a free sample devotional and the link to get the full book once published.",
+    "sampleUrl": "",
+    "buyUrl": "",
+    "sampleButtonLabel": "Read Free Sample (Coming Soon)",
+    "buyButtonLabel": "Get the Full Book (Coming Soon)"
+  },
+  "episodeDevotionals": [
+    {
+      "id": "identity-be-transformed",
+      "isSample": false,
+      "episodeTag": "Episode 2 • Identity",
+      "guest": "Pastor Charlie Moore",
+      "title": "Be Transformed",
+      "author": "Christy Chesnut",
+      "anchorVerse": "Romans 12:2",
+      "anchorVerseText": "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect.",
+      "anchorVerseTranslation": "ESV",
+      "youtubeId": "N79ElysWvt0",
+      "reading": "We are called not to conform, but to be TRANSFORMED. Changed. Ever-changing. Ever-growing. Ever-transforming. And in this verse God gives us a mini instruction manual on exactly how to make it happen, over and over, as many times as we need to, as many times as He calls us, as many times as He tests us. This constant renewal of our mind along with the tests we endure and come through reveals to us who we are in Christ, what He calls us to be, where He calls us to go, how He calls us to live. Read. Talk to others. Surround yourself with uplifting people. Study, then read, remember, recite, repeat His word. As we struggle through the days or years of not knowing who we are, the photo develops and the picture becomes clear in our heart and in our mind. In contrast, when we conform to who others are or what we think others want us to be, we live in a state of confusion, stuck. We become a dozen different people depending on the people we are around, but none of them are truly us. So celebrate the changes, the trials, the renewal: they reveal all that is good and perfect, and they are creating the authentic you who lives and thrives in Christ.",
+      "promptGroups": [
+        {
+          "heading": "Personal Reflection",
+          "prompts": [
+            "Think about a trial you have been through. Write about or illustrate who you were before the trial, what you learned about yourself, and how it transformed you.",
+            "What are ways you can renew your mind even when you are not being tested? What ways do you like to learn? Would you rather read or listen to Scripture or a commentary? Are the music and podcasts you listen to uplifting?",
+            "How do you like to express yourself? Are you a words person? Do you like to share in person or is your go-to anonymity on the internet?"
+          ]
+        },
+        {
+          "heading": "Discussion (for small groups, families, and youth groups)",
+          "prompts": [
+            "What are some ways we conform to this world?",
+            "How does conforming skew or confuse our identity to others? To ourselves?",
+            "What are ways we can renew our mind?"
+          ]
+        }
+      ],
+      "weeklyChallenge": "Discover the ways you like to renew your mind and spirit. Find an accountability person to talk to about your journey or start a reflective artistic or written journal, taking time to look back on the pages sometimes.",
+      "weeklyPrayer": "Today we come before You not always knowing who we are and who You call us to be. But we are here, open to Your voice, Lord, and what You reveal to us as we immerse ourselves in Your word and experience all You hold for us in this life."
+    },
+    {
+      "id": "sample-episode-1",
+      "isSample": true,
+      "statusLabel": "Sample Layout",
+      "episodeTag": "Episode 1 • Acceptance: Peer Pressure",
+      "title": "[Sample Title — Episode-Based Devotional]",
+      "author": "Author: Christy Chesnut (Placeholder)",
+      "anchorVerse": "Romans 12:2 & I Corinthians 15:33",
+      "youtubeId": "37m40AgD5XU",
+      "readingPlaceholder": "[Sample Layout — Personal devotional story and Scripture reflection to be written by Christy.]",
+      "prompts": [
+        "[Sample Journal Prompt 1 — Question for teens to reflect on after listening to the episode.]",
+        "[Sample Journal Prompt 2 — Question for youth group or parent-teen discussion.]"
+      ],
+      "prayerPlaceholder": "[Sample Closing Prayer / Weekly Challenge — Placeholder for author's words.]"
+    }
+  ]
+}

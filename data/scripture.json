@@ -1,0 +1,173 @@
+{
+  "subtitle": "Find strength in God's word. What are you wrestling with today?",
+  "attribution": "Scripture quotations are from the ESV",
+  "translation": "ESV",
+  "sections": [
+    {
+      "id": "short-episodes",
+      "label": "Short Episodes",
+      "description": "Quick encouragement and Scripture from Choices short episodes.",
+      "items": [
+        {
+          "id": "peer-pressure-short",
+          "topic": "Peer Pressure",
+          "episodeType": "short",
+          "episodeTitle": "When Friends Talked Me Into Drinking | Peer Pressure",
+          "youtubeId": "1y9Gy-rpnVQ",
+          "verses": [
+            {
+              "reference": "2 Corinthians 12:9-10",
+              "text": "But he said to me, \"My grace is sufficient for you, for my power is made perfect in weakness.\" Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me. For the sake of Christ, then, I am content with weaknesses, insults, hardships, persecutions, and calamities. For when I am weak, then I am strong."
+            }
+          ]
+        },
+        {
+          "id": "pride-short",
+          "topic": "Pride",
+          "episodeType": "short",
+          "episodeTitle": "Pride",
+          "youtubeId": null,
+          "verses": [
+            {
+              "reference": "James 4:6-7",
+              "text": "But he gives more grace. Therefore it says, \"God opposes the proud but gives grace to the humble.\" Submit yourselves therefore to God. Resist the devil, and he will flee from you."
+            }
+          ]
+        },
+        {
+          "id": "academic-honesty-short",
+          "topic": "Academic Honesty",
+          "episodeType": "short",
+          "episodeTitle": "Academic Honesty",
+          "youtubeId": null,
+          "verses": [
+            {
+              "reference": "Proverbs 10:9",
+              "text": "Whoever walks in integrity walks securely, but he who makes his ways crooked will be found out."
+            }
+          ]
+        },
+        {
+          "id": "the-right-direction-short",
+          "topic": "The Right Direction",
+          "episodeType": "short",
+          "episodeTitle": "The Right Direction",
+          "youtubeId": null,
+          "verses": [
+            {
+              "reference": "Psalm 25:4-5",
+              "text": "Make me to know your ways, O LORD; teach me your paths. Lead me in your truth and teach me, for you are the God of my salvation; for you I wait all the day long."
+            }
+          ]
+        },
+        {
+          "id": "productivity-short",
+          "topic": "Productivity",
+          "episodeType": "short",
+          "episodeTitle": "Productivity",
+          "youtubeId": null,
+          "verses": [
+            {
+              "reference": "Romans 12:2",
+              "text": "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect."
+            }
+          ]
+        },
+        {
+          "id": "garbage-in-garbage-out-short",
+          "topic": "Garbage In, Garbage Out",
+          "episodeType": "short",
+          "episodeTitle": "Garbage In, Garbage Out: What Music Are You Feeding Your Spirit?",
+          "youtubeId": null,
+          "spotifyUrl": "https://open.spotify.com/show/1Gd9pnLRQuuOpWe5BRQQZW",
+          "verses": [
+            {
+              "reference": "Colossians 3:16",
+              "text": "Let the word of Christ dwell in you richly, teaching and admonishing one another in all wisdom, singing psalms and hymns and spiritual songs, with thankfulness in your hearts to God."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-episodes",
+      "label": "Full-Length Episodes",
+      "description": "Verses featured in full-length Choices conversations with special guests.",
+      "items": [
+        {
+          "id": "acceptance-peer-pressure-full",
+          "topic": "Acceptance: Peer Pressure",
+          "episodeType": "full",
+          "episodeTitle": "Episode 1: Acceptance — Peer Pressure",
+          "guest": "Nick Graulich",
+          "youtubeId": "37m40AgD5XU",
+          "verses": [
+            {
+              "reference": "Romans 12:2",
+              "text": "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect."
+            },
+            {
+              "reference": "1 Corinthians 15:33",
+              "text": "Do not be deceived: \"Bad company ruins good morals.\""
+            }
+          ]
+        },
+        {
+          "id": "identity-full",
+          "topic": "Identity",
+          "episodeType": "full",
+          "episodeTitle": "Episode 2: Identity — Finding Who We Are in Christ",
+          "guest": "Pastor Charlie Moore",
+          "youtubeId": "N79ElysWvt0",
+          "verses": [
+            {
+              "reference": "Romans 12:2",
+              "text": "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect."
+            }
+          ],
+          "seeAlso": "See also Genesis 3 and Daniel 1"
+        },
+        {
+          "id": "lust-and-temptation-full",
+          "topic": "Lust and Temptation",
+          "episodeType": "full",
+          "episodeTitle": "Lust and Temptation: A 19-Year-Old Gets Honest",
+          "guest": "Andy",
+          "youtubeId": "1ft6R7djAxI",
+          "verses": [
+            {
+              "reference": "Romans 12:2",
+              "text": "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect."
+            },
+            {
+              "reference": "Philippians 4:8",
+              "text": "Finally, brothers, whatever is true, whatever is honorable, whatever is just, whatever is pure, whatever is lovely, whatever is commendable, if there is any excellence, if there is anything worthy of praise, think about these things."
+            },
+            {
+              "reference": "Proverbs 27:17",
+              "text": "Iron sharpens iron, and one man sharpens another."
+            },
+            {
+              "reference": "1 Corinthians 10:13",
+              "text": "No temptation has overtaken you that is not common to man. God is faithful, and he will not let you be tempted beyond your ability, but with the temptation he will also provide the way of escape, that you may be able to endure it."
+            }
+          ]
+        },
+        {
+          "id": "trauma-is-a-superpower-full",
+          "topic": "Trauma is a Superpower",
+          "episodeType": "full",
+          "episodeTitle": "Trauma is a Superpower",
+          "guest": "Ardale",
+          "youtubeId": "K8hXbDSIuNI",
+          "verses": [
+            {
+              "reference": "Proverbs 3:5-6",
+              "text": "Trust in the LORD with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Choices: A Ministry for Teens",
+  "short_name": "Choices",
+  "description": "Christian podcast and ministry for teens, youth groups, and parents — videos, Scripture for Strength, devotionals, and ways to connect.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071324",
+  "theme_color": "#071324",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

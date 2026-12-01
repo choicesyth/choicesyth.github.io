@@ -1,0 +1,10 @@
+{
+  "name": "choices-teen-ministry-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Choices: A Ministry for Teens — installable Progressive Web App",
+  "scripts": {
+    "refresh-videos": "node scripts/fetch-videos.mjs",
+    "serve": "npx --yes serve . -l 4173"
+  }
+}

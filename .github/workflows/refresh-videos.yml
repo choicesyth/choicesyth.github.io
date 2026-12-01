@@ -1,0 +1,34 @@
+# Refreshes data/videos.json from YouTube's public RSS feed every 12 hours
+# (and on demand). A commit to main retriggers GitHub Pages automatically.
+name: Refresh YouTube Videos
+
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/fetch-videos.mjs
+      - name: Commit updated videos.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/videos.json
+          if git diff --staged --quiet; then
+            echo "No video feed changes."
+            exit 0
+          fi
+          git commit -m "chore: refresh YouTube videos feed"
+          git push
