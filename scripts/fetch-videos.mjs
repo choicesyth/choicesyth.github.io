@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
  * Fetches the public YouTube Atom RSS feed for @ChoicesYth
- * and writes data/videos.json for the static PWA.
+ * and merges it into data/videos.json for the static PWA.
+ *
+ * YouTube's RSS feed only returns the 15 most recent uploads, so this
+ * script merges new/updated entries into the existing file (deduped by
+ * video id) instead of replacing it. Older videos are kept.
  *
  * Zero external dependencies — runs on Node 18+.
  */
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,6 +40,46 @@ function getAttr(block, tag, attr) {
   return match ? decodeXmlEntities(match[1]) : '';
 }
 
+function loadExisting() {
+  if (!existsSync(OUT_FILE)) return null;
+  try {
+    const parsed = JSON.parse(readFileSync(OUT_FILE, 'utf8'));
+    if (parsed && Array.isArray(parsed.videos)) return parsed;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function hasValue(val) {
+  return val !== undefined && val !== null && val !== '';
+}
+
+function mergeVideos(existingVideos, feedVideos) {
+  const byId = new Map();
+  for (const video of existingVideos || []) {
+    if (video && hasValue(video.id)) byId.set(video.id, { ...video });
+  }
+  for (const incoming of feedVideos) {
+    if (!hasValue(incoming.id)) continue;
+    const prev = byId.get(incoming.id);
+    if (!prev) {
+      byId.set(incoming.id, { ...incoming });
+      continue;
+    }
+    const merged = { ...prev };
+    for (const [key, val] of Object.entries(incoming)) {
+      if (hasValue(val)) merged[key] = val;
+    }
+    byId.set(incoming.id, merged);
+  }
+  return [...byId.values()].sort((a, b) => {
+    const ta = Date.parse(a.published || '') || 0;
+    const tb = Date.parse(b.published || '') || 0;
+    return tb - ta;
+  });
+}
+
 async function main() {
   const res = await fetch(FEED_URL, {
     headers: { 'User-Agent': 'ChoicesAppFeedFetcher/1.0' }
@@ -46,7 +90,7 @@ async function main() {
   const xml = await res.text();
   const entryMatches = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
 
-  const videos = entryMatches.map((m) => {
+  const feedVideos = entryMatches.map((m) => {
     const entry = m[1];
     const videoId = getTag(entry, 'yt:videoId');
     const title = getTag(entry, 'title');
@@ -73,8 +117,11 @@ async function main() {
     };
   });
 
+  const existing = loadExisting();
+  const videos = mergeVideos(existing?.videos, feedVideos);
+
   const payload = {
-    channelTitle: getTag(xml, 'title') || 'Choices with Jeff Watters',
+    channelTitle: getTag(xml, 'title') || existing?.channelTitle || 'Choices with Jeff Watters',
     channelId: CHANNEL_ID,
     channelHandle: '@ChoicesYth',
     channelUrl: 'https://www.youtube.com/@ChoicesYth',
@@ -85,7 +132,7 @@ async function main() {
 
   mkdirSync(dirname(OUT_FILE), { recursive: true });
   writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`Wrote ${videos.length} videos to ${OUT_FILE}`);
+  console.log(`Wrote ${videos.length} videos to ${OUT_FILE} (feed returned ${feedVideos.length})`);
 }
 
 main().catch((err) => {
