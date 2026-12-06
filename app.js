@@ -50,6 +50,33 @@ function escapeHtml(str = '') {
     .replace(/'/g, '&#39;');
 }
 
+
+function formatMultilineHtml(str = '', paragraphClass = '') {
+  const text = String(str).replace(/\r\n/g, '\n').trim();
+  if (!text) return '';
+  const classAttr = paragraphClass ? ` class="${paragraphClass}"` : '';
+  return text
+    .split(/\n\s*\n/)
+    .map((para) => {
+      const html = para
+        .split('\n')
+        .map((line) => escapeHtml(line))
+        .join('<br>');
+      return `<p${classAttr}>${html}</p>`;
+    })
+    .join('');
+}
+
+function getDevotionalVideos(devo) {
+  if (Array.isArray(devo.videos) && devo.videos.length) {
+    return devo.videos.filter((video) => video && video.youtubeId);
+  }
+  if (devo.youtubeId) {
+    return [{ label: 'Watch Episode', youtubeId: devo.youtubeId }];
+  }
+  return [];
+}
+
 function formatDate(iso) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -464,6 +491,11 @@ function renderPromptGroups(devo) {
         (group) => `
           <div class="devo-section">
             <h4 class="devo-section-title">${escapeHtml(group.heading)}</h4>
+            ${
+              group.intro
+                ? `<p class="devo-prompt-intro">${escapeHtml(group.intro)}</p>`
+                : ''
+            }
             <ol class="prompt-list">
               ${(group.prompts || []).map((prompt) => `<li>${escapeHtml(prompt)}</li>`).join('')}
             </ol>
@@ -492,9 +524,18 @@ function renderDevotionalCard(devo) {
   const authorLine = devo.author || '';
   const guestLine = devo.guest ? `Special guest: ${devo.guest}` : '';
   const translation = devo.anchorVerseTranslation ? ` (${devo.anchorVerseTranslation})` : '';
+  const videos = getDevotionalVideos(devo);
+  const watchButtons = videos.length
+    ? `<div class="btn-row devo-watch-buttons">${videos
+        .map(
+          (video) =>
+            `<button class="btn btn-secondary btn-sm" type="button" data-play-video="${escapeHtml(video.youtubeId)}">${escapeHtml(video.label || 'Watch Episode')}</button>`
+        )
+        .join('')}</div>`
+    : '';
 
   return `
-    <article class="card devo-card${isSample ? '' : ' devo-card-published'}">
+    <article class="card devo-card${isSample ? '' : ' devo-card-published'}" data-devo-id="${escapeHtml(devo.id || '')}">
       <div class="scripture-top">
         <div>
           ${
@@ -507,11 +548,7 @@ function renderDevotionalCard(devo) {
           ${authorLine ? `<p class="muted small" style="margin:4px 0 0;">${escapeHtml(authorLine)}</p>` : ''}
           ${guestLine ? `<p class="muted small" style="margin:2px 0 0;">${escapeHtml(guestLine)}</p>` : ''}
         </div>
-        ${
-          devo.youtubeId
-            ? `<button class="btn btn-secondary btn-sm" type="button" data-play-video="${escapeHtml(devo.youtubeId)}">Watch Episode</button>`
-            : ''
-        }
+        ${watchButtons}
       </div>
 
       ${
@@ -534,7 +571,9 @@ function renderDevotionalCard(devo) {
           ? `
         <div class="${isSample ? 'sample-box' : 'devo-reading'}">
           <strong class="devo-section-title">${readingLabel}</strong>
-          <p class="devo-reading-text">${escapeHtml(reading)}</p>
+          <div class="devo-reading-body">
+            ${formatMultilineHtml(reading, 'devo-reading-text')}
+          </div>
         </div>
       `
           : ''

@@ -1106,3 +1106,21 @@ button {
 .devo-challenge {
   border-color: var(--border-ember);
 }
+
+.devo-watch-buttons {
+  flex-shrink: 0;
+}
+
+.devo-reading-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95em;
+}
+
+.devo-section p.devo-prompt-intro {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--text-secondary);
+}
